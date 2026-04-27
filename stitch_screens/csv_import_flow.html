@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ConfigForge - Column Mapping</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8e90a0",
+                        "surface-dim": "#13131a",
+                        "secondary-fixed": "#e8ddff",
+                        "on-secondary-fixed-variant": "#4f319c",
+                        "surface-container-high": "#2a2931",
+                        "surface-container-low": "#1b1b22",
+                        "inverse-surface": "#e4e1eb",
+                        "surface-tint": "#b9c3ff",
+                        "on-background": "#e4e1eb",
+                        "on-secondary-fixed": "#21005e",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#522300",
+                        "on-primary-fixed": "#001257",
+                        "inverse-primary": "#2d50d9",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#303037",
+                        "outline-variant": "#444654",
+                        "tertiary-fixed-dim": "#ffb68a",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-primary-container": "#001d79",
+                        "primary": "#b9c3ff",
+                        "secondary-container": "#4f319c",
+                        "surface-container-lowest": "#0e0e14",
+                        "on-secondary": "#381385",
+                        "tertiary": "#ffb68a",
+                        "secondary-fixed-dim": "#cebdff",
+                        "on-tertiary-container": "#481e00",
+                        "on-primary-fixed-variant": "#0034c0",
+                        "surface-container-highest": "#34343c",
+                        "on-primary": "#00228a",
+                        "on-error": "#690005",
+                        "primary-container": "#6e88ff",
+                        "secondary": "#cebdff",
+                        "surface": "#13131a",
+                        "on-surface-variant": "#c4c5d7",
+                        "tertiary-container": "#e1721e",
+                        "surface-container": "#1f1f26",
+                        "background": "#13131a",
+                        "on-secondary-container": "#bea8ff",
+                        "on-surface": "#e4e1eb",
+                        "on-tertiary-fixed": "#321300",
+                        "surface-variant": "#34343c",
+                        "surface-bright": "#393840",
+                        "on-tertiary-fixed-variant": "#743500",
+                        "primary-fixed": "#dde1ff",
+                        "tertiary-fixed": "#ffdbc8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "3xl": "64px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["DM Mono"],
+                        "body-sm": ["Inter"],
+                        "code-block": ["JetBrains Mono"],
+                        "mono-label": ["JetBrains Mono"],
+                        "h3": ["DM Mono"],
+                        "h1": ["DM Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "code-block": ["13px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                        "mono-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "h3": ["18px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Utilities for Machined Minimalist Theme */
+        .glass-panel {
+            background: rgba(31, 31, 38, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(142, 144, 160, 0.2);
+        }
+        .ai-glow {
+            box-shadow: 0 0 16px rgba(79, 49, 156, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- JSON Component: TopNavBar -->
+<nav class="flex justify-between items-center w-full px-4 h-12 bg-slate-950 fixed top-0 w-full top-0 border-b border-[#2A2A3A] z-50">
+<div class="flex items-center gap-lg">
+<span class="text-lg font-black tracking-tighter text-blue-500 uppercase">ConfigForge</span>
+<div class="flex gap-md">
+<a class="text-slate-500 hover:text-blue-400 transition-colors font-mono uppercase tracking-tight text-xs cursor-crosshair active:opacity-70" href="#">Editor</a>
+<a class="text-slate-500 hover:text-blue-400 transition-colors font-mono uppercase tracking-tight text-xs cursor-crosshair active:opacity-70" href="#">Deploy</a>
+<a class="text-slate-500 hover:text-blue-400 transition-colors font-mono uppercase tracking-tight text-xs cursor-crosshair active:opacity-70" href="#">Logs</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-slate-500 hover:text-blue-400 transition-colors cursor-crosshair">notifications</span>
+<span class="material-symbols-outlined text-slate-500 hover:text-blue-400 transition-colors cursor-crosshair">settings</span>
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a woman with natural makeup in neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKt7A2F0rdpzJYq6nE2SNaUxTugLZmc1Ri7fEteHRCEsfoBQ1An_EiR7BhZo4RE6hfw5hcNKd0k5VIky7v-QAgMKkoy7dJDs_DHZSCW-nZ0MpgUQCAxMRDWN7Po2BqfCcqLLKUgUfuNgfiHw4n7m12C2Fb3qW3wScOuMYj4-TJlRtYk-CMlaFKOtlPP9gX5SMASq6lyk_kXsc1gMEPLIrd6U7lyvwggL7TjNk-rtw_eRSur2oDxEcr1htfaykfUsiydRYStbxg6FM"/>
+</div>
+</div>
+</nav>
+<!-- JSON Component: SideNavBar -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 z-40 pt-12 h-full w-64 border-r border-[#2A2A3A] bg-slate-900">
+<div class="p-md border-b border-[#2A2A3A]">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-blue-500" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div>
+<div class="text-blue-500 font-bold font-mono text-[11px] uppercase tracking-wider">CONFIG_FORGE</div>
+<div class="text-slate-500 font-mono text-[9px]">v1.0.4-stable</div>
+</div>
+</div>
+<button class="w-full bg-blue-500 text-slate-950 font-mono uppercase tracking-tight text-xs py-2 rounded-sm hover:bg-blue-400 transition-colors cursor-crosshair font-bold">New Config</button>
+</div>
+<nav class="flex-1 py-md flex flex-col gap-xs overflow-y-auto">
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-slate-800/50 hover:text-slate-300 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">account_tree</span> Navigator
+            </a>
+<a class="bg-slate-800 text-blue-500 border-r-2 border-blue-500 flex items-center gap-3 px-4 py-3 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">schema</span> Schema
+            </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-slate-800/50 hover:text-slate-300 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">rule</span> Validation
+            </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-slate-800/50 hover:text-slate-300 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">history</span> History
+            </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-slate-800/50 hover:text-slate-300 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">auto_awesome</span> AI Repair
+            </a>
+</nav>
+<div class="border-t border-[#2A2A3A] p-sm">
+<a class="text-slate-500 flex items-center gap-3 px-4 py-2 hover:bg-slate-800/50 hover:text-slate-300 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">terminal</span> Terminal
+            </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-2 hover:bg-slate-800/50 hover:text-slate-300 transition-all duration-150 ease-in-out font-mono text-[11px] uppercase cursor-crosshair" href="#">
+<span class="material-symbols-outlined text-lg">settings_input_component</span> System
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-12 p-xl flex flex-col gap-xl min-h-[calc(100vh-3rem)] bg-surface-dim">
+<!-- Top Section: Stepper & Actions -->
+<div class="flex flex-col gap-lg">
+<!-- Breadcrumb / Stepper Container -->
+<div class="glass-panel rounded-lg p-md flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<!-- Step 1: Upload (Completed) -->
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border border-outline flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-mono-label text-mono-label text-on-surface-variant uppercase">Upload</span>
+</div>
+<div class="w-8 h-px bg-outline-variant"></div>
+<!-- Step 2: Map (Active) -->
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed border border-primary text-on-primary-fixed flex items-center justify-center">
+<span class="font-mono-label text-mono-label">2</span>
+</div>
+<span class="font-mono-label text-mono-label text-primary uppercase">Map</span>
+</div>
+<div class="w-8 h-px bg-outline-variant"></div>
+<!-- Step 3: Preview (Inactive) -->
+<div class="flex items-center gap-sm opacity-50">
+<div class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center">
+<span class="font-mono-label text-mono-label">3</span>
+</div>
+<span class="font-mono-label text-mono-label text-on-surface-variant uppercase">Preview</span>
+</div>
+<div class="w-8 h-px bg-outline-variant"></div>
+<!-- Step 4: Done (Inactive) -->
+<div class="flex items-center gap-sm opacity-50">
+<div class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center">
+<span class="font-mono-label text-mono-label">4</span>
+</div>
+<span class="font-mono-label text-mono-label text-on-surface-variant uppercase">Done</span>
+</div>
+</div>
+<!-- Global Actions -->
+<div class="flex gap-md">
+<button class="px-md py-sm rounded border border-outline text-on-surface font-mono-label text-mono-label uppercase hover:bg-surface-variant transition-colors">
+                        Cancel
+                    </button>
+<button class="px-md py-sm rounded bg-primary text-on-primary font-mono-label text-mono-label uppercase hover:bg-primary-fixed transition-colors shadow-[0_2px_0_0_rgba(0,0,0,0.5)]">
+                        Next: Preview
+                    </button>
+</div>
+</div>
+<!-- Page Header -->
+<div class="flex items-end justify-between border-b border-surface-variant pb-md">
+<div class="flex flex-col gap-xs">
+<h1 class="font-h1 text-h1 text-on-surface">Column Mapping</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Map your incoming CSV headers to the target schema fields.</p>
+</div>
+<!-- The Purple AI Button -->
+<button class="flex items-center gap-xs px-md py-sm rounded bg-secondary-container text-on-secondary-container font-mono-label text-mono-label uppercase ai-glow hover:bg-secondary transition-all">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                    AI Auto-Map
+                </button>
+</div>
+</div>
+<!-- Mapping Content Area - Bento/List Hybrid -->
+<div class="flex flex-col gap-sm">
+<!-- Table Header (Visual only, aligning with grid below) -->
+<div class="grid grid-cols-[2fr_auto_2fr_1fr] gap-md px-md py-xs font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">
+<div>Source Column (CSV)</div>
+<div class="w-8"></div>
+<div>Target Field (Schema)</div>
+<div class="text-right">Confidence</div>
+</div>
+<!-- Mapping Row 1: High Confidence AI -->
+<div class="grid grid-cols-[2fr_auto_2fr_1fr] gap-md p-md bg-surface border border-surface-variant rounded items-center hover:bg-surface-container-low transition-colors group">
+<div class="flex flex-col gap-xs">
+<div class="font-mono-label text-mono-label text-on-surface bg-surface-container-highest px-2 py-1 rounded w-fit border border-outline-variant">customer_email_addr</div>
+<div class="font-code-block text-code-block text-outline truncate text-xs">e.g. "user.name@example.com"</div>
+</div>
+<div class="flex items-center justify-center w-8 text-outline">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">arrow_right_alt</span>
+</div>
+<div>
+<select class="w-full bg-surface-container-lowest border border-primary text-on-surface font-mono-label text-mono-label rounded px-sm py-2 focus:ring-1 focus:ring-primary focus:outline-none appearance-none cursor-pointer">
+<option selected="" value="emailAddress">emailAddress</option>
+<option value="contactEmail">contactEmail</option>
+<option value="ignore">-- Ignore --</option>
+</select>
+</div>
+<div class="flex justify-end">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-secondary-fixed-dim text-on-secondary-fixed-variant font-mono-label text-[10px] uppercase border border-secondary/30">
+<span class="material-symbols-outlined text-[12px]">psychiatry</span>
+                        98% Match
+                    </span>
+</div>
+</div>
+<!-- Mapping Row 2: Medium Confidence AI -->
+<div class="grid grid-cols-[2fr_auto_2fr_1fr] gap-md p-md bg-surface border border-surface-variant rounded items-center hover:bg-surface-container-low transition-colors group">
+<div class="flex flex-col gap-xs">
+<div class="font-mono-label text-mono-label text-on-surface bg-surface-container-highest px-2 py-1 rounded w-fit border border-outline-variant">usr_fname</div>
+<div class="font-code-block text-code-block text-outline truncate text-xs">e.g. "Jane"</div>
+</div>
+<div class="flex items-center justify-center w-8 text-outline">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">arrow_right_alt</span>
+</div>
+<div>
+<select class="w-full bg-surface-container-lowest border border-primary text-on-surface font-mono-label text-mono-label rounded px-sm py-2 focus:ring-1 focus:ring-primary focus:outline-none appearance-none cursor-pointer">
+<option selected="" value="firstName">firstName</option>
+<option value="fullName">fullName</option>
+<option value="ignore">-- Ignore --</option>
+</select>
+</div>
+<div class="flex justify-end">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-secondary-fixed-dim text-on-secondary-fixed-variant font-mono-label text-[10px] uppercase border border-secondary/30 opacity-80">
+<span class="material-symbols-outlined text-[12px]">psychiatry</span>
+                        85% Match
+                    </span>
+</div>
+</div>
+<!-- Mapping Row 3: Unmapped / Manual needed -->
+<div class="grid grid-cols-[2fr_auto_2fr_1fr] gap-md p-md bg-surface border border-error/30 rounded items-center hover:bg-surface-container-low transition-colors group relative overflow-hidden">
+<!-- Warning accent line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex flex-col gap-xs pl-sm">
+<div class="font-mono-label text-mono-label text-on-surface bg-surface-container-highest px-2 py-1 rounded w-fit border border-outline-variant">opt_in_newsletter</div>
+<div class="font-code-block text-code-block text-outline truncate text-xs">e.g. "TRUE", "1", "YES"</div>
+</div>
+<div class="flex items-center justify-center w-8 text-error/70">
+<span class="material-symbols-outlined group-hover:text-error transition-colors">warning</span>
+</div>
+<div>
+<select class="w-full bg-surface-container-lowest border border-error text-on-surface font-mono-label text-mono-label rounded px-sm py-2 focus:ring-1 focus:ring-error focus:outline-none appearance-none cursor-pointer shadow-[inset_0_0_8px_rgba(255,180,171,0.1)]">
+<option disabled="" selected="" value="">Select Target Field...</option>
+<option value="marketingOptIn">marketingOptIn</option>
+<option value="isActive">isActive</option>
+<option value="ignore">-- Ignore --</option>
+</select>
+</div>
+<div class="flex justify-end">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-highest text-on-surface-variant font-mono-label text-[10px] uppercase border border-outline-variant">
+                        Manual
+                    </span>
+</div>
+</div>
+<!-- Mapping Row 4: Ignored -->
+<div class="grid grid-cols-[2fr_auto_2fr_1fr] gap-md p-md bg-surface-container-lowest border border-surface-variant rounded items-center opacity-60 hover:opacity-100 transition-opacity group">
+<div class="flex flex-col gap-xs">
+<div class="font-mono-label text-mono-label text-on-surface-variant line-through decoration-outline">internal_batch_id</div>
+<div class="font-code-block text-code-block text-outline truncate text-xs">e.g. "BCH-99281-X"</div>
+</div>
+<div class="flex items-center justify-center w-8 text-outline-variant">
+<span class="material-symbols-outlined">block</span>
+</div>
+<div>
+<select class="w-full bg-transparent border border-outline-variant text-on-surface-variant font-mono-label text-mono-label rounded px-sm py-2 focus:ring-1 focus:ring-outline focus:outline-none appearance-none cursor-pointer">
+<option selected="" value="ignore">-- Ignore Column --</option>
+<option value="batchId">batchId</option>
+</select>
+</div>
+<div class="flex justify-end">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface-variant font-mono-label text-[10px] uppercase border border-surface-variant">
+                        User Set
+                    </span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

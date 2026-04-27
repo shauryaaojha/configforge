@@ -1,0 +1,184 @@
+{
+  "app": {
+    "id": "crm-demo",
+    "name": "Mini CRM",
+    "version": "1.0.0",
+    "locale": "en",
+    "auth": {
+      "enabled": true,
+      "methods": ["email", "google"],
+      "ui": {
+        "logo": "/logo.png",
+        "primaryColor": "#4F6EF7",
+        "title": "Mini CRM Login"
+      }
+    }
+  },
+  "database": {
+    "tables": [
+      {
+        "name": "contacts",
+        "fields": [
+          { "name": "name",    "type": "string",  "required": true },
+          { "name": "email",   "type": "string",  "required": true },
+          { "name": "phone",   "type": "string",  "required": false },
+          { "name": "status",  "type": "enum",    "required": true,  "enum": ["lead", "prospect", "customer", "churned"], "default": "lead" },
+          { "name": "notes",   "type": "string",  "required": false },
+          { "name": "value",   "type": "number",  "required": false }
+        ]
+      },
+      {
+        "name": "deals",
+        "fields": [
+          { "name": "title",       "type": "string",   "required": true },
+          { "name": "amount",      "type": "number",   "required": true },
+          { "name": "stage",       "type": "enum",     "required": true, "enum": ["discovery", "proposal", "negotiation", "closed_won", "closed_lost"] },
+          { "name": "contact_id",  "type": "relation", "required": false, "relation": "contacts" },
+          { "name": "close_date",  "type": "date",     "required": false }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "endpoints": [
+      { "path": "/contacts",      "method": "GET",    "table": "contacts", "action": "list",   "auth": true,  "filters": [] },
+      { "path": "/contacts",      "method": "POST",   "table": "contacts", "action": "create", "auth": true,  "filters": [] },
+      { "path": "/contacts/:id",  "method": "GET",    "table": "contacts", "action": "get",    "auth": true,  "filters": [] },
+      { "path": "/contacts/:id",  "method": "PUT",    "table": "contacts", "action": "update", "auth": true,  "filters": [] },
+      { "path": "/contacts/:id",  "method": "DELETE", "table": "contacts", "action": "delete", "auth": true,  "filters": [] },
+      { "path": "/deals",         "method": "GET",    "table": "deals",    "action": "list",   "auth": true,  "filters": [] },
+      { "path": "/deals",         "method": "POST",   "table": "deals",    "action": "create", "auth": true,  "filters": [] },
+      { "path": "/deals/:id",     "method": "PUT",    "table": "deals",    "action": "update", "auth": true,  "filters": [] },
+      { "path": "/deals/:id",     "method": "DELETE", "table": "deals",    "action": "delete", "auth": true,  "filters": [] }
+    ]
+  },
+  "ui": {
+    "pages": [
+      {
+        "path": "/",
+        "title": "Dashboard",
+        "layout": "dashboard",
+        "components": [
+          {
+            "type": "Stat",
+            "config": {
+              "label": "Total Contacts",
+              "endpoint": "/api/apps/crm-demo/contacts",
+              "aggregate": "count",
+              "icon": "users"
+            }
+          },
+          {
+            "type": "Stat",
+            "config": {
+              "label": "Open Deals",
+              "endpoint": "/api/apps/crm-demo/deals",
+              "aggregate": "count",
+              "filter": { "stage": ["discovery", "proposal", "negotiation"] },
+              "icon": "briefcase"
+            }
+          },
+          {
+            "type": "Stat",
+            "config": {
+              "label": "Pipeline Value",
+              "endpoint": "/api/apps/crm-demo/deals",
+              "aggregate": "sum",
+              "field": "amount",
+              "icon": "dollar-sign",
+              "prefix": "$"
+            }
+          },
+          {
+            "type": "Chart",
+            "config": {
+              "title": "Deals by Stage",
+              "chartType": "bar",
+              "endpoint": "/api/apps/crm-demo/deals",
+              "groupBy": "stage",
+              "dataKey": "count"
+            }
+          }
+        ]
+      },
+      {
+        "path": "/contacts",
+        "title": "Contacts",
+        "layout": "table",
+        "components": [
+          {
+            "type": "Table",
+            "config": {
+              "endpoint": "/api/apps/crm-demo/contacts",
+              "createEndpoint": "/api/apps/crm-demo/contacts",
+              "columns": [
+                { "key": "name",   "label": "Name",   "sortable": true },
+                { "key": "email",  "label": "Email",  "sortable": true },
+                { "key": "status", "label": "Status", "sortable": true, "type": "badge" },
+                { "key": "value",  "label": "Value",  "sortable": true, "format": "currency" }
+              ],
+              "createForm": {
+                "fields": ["name", "email", "phone", "status", "value", "notes"]
+              },
+              "searchable": true,
+              "paginate": true,
+              "pageSize": 20
+            }
+          }
+        ]
+      },
+      {
+        "path": "/deals",
+        "title": "Deals",
+        "layout": "table",
+        "components": [
+          {
+            "type": "Table",
+            "config": {
+              "endpoint": "/api/apps/crm-demo/deals",
+              "createEndpoint": "/api/apps/crm-demo/deals",
+              "columns": [
+                { "key": "title",      "label": "Deal",        "sortable": true },
+                { "key": "amount",     "label": "Amount",      "sortable": true, "format": "currency" },
+                { "key": "stage",      "label": "Stage",       "sortable": true, "type": "badge" },
+                { "key": "close_date", "label": "Close Date",  "sortable": true, "format": "date" }
+              ],
+              "createForm": {
+                "fields": ["title", "amount", "stage", "contact_id", "close_date"]
+              },
+              "searchable": true,
+              "paginate": true,
+              "pageSize": 20
+            }
+          }
+        ]
+      }
+    ],
+    "navigation": [
+      { "label": "Dashboard", "path": "/",         "icon": "layout-dashboard" },
+      { "label": "Contacts",  "path": "/contacts", "icon": "users" },
+      { "label": "Deals",     "path": "/deals",    "icon": "briefcase" }
+    ],
+    "theme": {
+      "primaryColor": "#4F6EF7",
+      "fontFamily": "DM Mono",
+      "borderRadius": "8px"
+    }
+  },
+  "features": ["i18n", "csv-import", "notifications"],
+  "i18n": {
+    "locales": ["en", "hi", "es"],
+    "strings": {
+      "en": {
+        "dashboard": "Dashboard",
+        "contacts": "Contacts",
+        "deals": "Deals",
+        "submit": "Submit",
+        "submitting": "Submitting...",
+        "select_option": "Select an option",
+        "no_records": "No records found",
+        "create_new": "Create New"
+      }
+    }
+  }
+}
